@@ -1,0 +1,191 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --sb-obsidian: #050505;
+    --sb-charcoal: #0e0e11;
+    --sb-surface: #141418;
+    --sb-chrome: #e2e4e9;
+    --sb-silver: #a1a6b2;
+    --sb-crimson: #d40f08;
+    --sb-crimson-hover: #ea1a12;
+  }
+
+  html,
+  body {
+    background-color: var(--sb-obsidian);
+    color: #f7f7f9;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+  }
+}
+
+.font-display {
+  font-family: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  letter-spacing: 0.015em;
+}
+
+.font-editorial {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Liquid brushed metallic chrome gradient matching "NOTHING ELSE" in reference screenshot 2 */
+.chrome-headline {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f2f3f5 28%,
+    #8f939b 47%,
+    #dcdedf 55%,
+    #f6f7f9 78%,
+    #a8acb4 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.72));
+}
+
+.sb-gift-headline {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f9dde4 42%,
+    #df6d8a 74%,
+    #c61f3d 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sb-silver-serif {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f0f1f4 46%,
+    #9fa4ae 78%,
+    #d6d8de 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.85));
+}
+
+/* Soft chrome pill glow button matching Hero Screenshot 1 */
+.sb-outline-btn {
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: rgba(8, 8, 10, 0.52);
+  box-shadow:
+    0 0 18px rgba(255, 255, 255, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.sb-outline-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #ffffff;
+  box-shadow:
+    0 0 28px rgba(255, 255, 255, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transform: translateY(-1px);
+}
+
+.sb-crimson-btn {
+  background: linear-gradient(180deg, #e0130c 0%, #bd0b05 100%);
+  box-shadow:
+    0 10px 30px rgba(212, 15, 8, 0.36),
+    inset 0 1px 0 rgba(255, 190, 180, 0.32);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms ease,
+    filter 180ms ease;
+}
+
+.sb-crimson-btn:hover {
+  filter: brightness(1.08);
+  box-shadow:
+    0 14px 36px rgba(234, 26, 18, 0.52),
+    inset 0 1px 0 rgba(255, 210, 200, 0.45);
+  transform: translateY(-1px);
+}
+
+/* Subtle glossy silk drift & gem levitation */
+@keyframes sb-float-a {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -10px, 0) rotate(1.6deg); }
+}
+
+@keyframes sb-float-b {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, 11px, 0) rotate(-1.8deg); }
+}
+
+@keyframes sb-float-c {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(6px, -8px, 0) rotate(1.2deg); }
+}
+
+@keyframes sb-glint {
+  0%, 100% { opacity: 0.12; transform: scale(0.55) rotate(0deg); }
+  45% { opacity: 0.95; transform: scale(1.15) rotate(22deg); }
+  60% { opacity: 0.25; transform: scale(0.7) rotate(36deg); }
+}
+
+@keyframes sb-silk-breathe {
+  0%, 100% { transform: scale(1.03) translate3d(0, 0, 0); }
+  50% { transform: scale(1.07) translate3d(-1.2%, -0.8%, 0); }
+}
+
+.animate-sb-float-a {
+  animation: sb-float-a 6.8s ease-in-out infinite;
+}
+
+.animate-sb-float-b {
+  animation: sb-float-b 7.6s ease-in-out infinite;
+}
+
+.animate-sb-float-c {
+  animation: sb-float-c 8.4s ease-in-out infinite;
+}
+
+.animate-sb-silk {
+  animation: sb-silk-breathe 18s ease-in-out infinite;
+}
+
+.sb-glint-star {
+  animation: sb-glint var(--glint-dur, 4.2s) ease-in-out infinite;
+  animation-delay: var(--glint-delay, 0s);
+}
+
+/* Custom thin dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060607;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2f3138;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555863;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sb-float-a,
+  .animate-sb-float-b,
+  .animate-sb-float-c,
+  .animate-sb-silk,
+  .sb-glint-star {
+    animation: none !important;
+  }
+}

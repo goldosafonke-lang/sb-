@@ -1,0 +1,6 @@
+{
+  "name": "SB Diamonds",
+  "description": "SB Diamonds — Luxury fine diamonds, signature studs, and bespoke grillz.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
